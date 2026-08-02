@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Nistha — A Friendship Constellation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Caveat:wght@500;600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   NISTHA — FRIENDSHIP CONSTELLATION — single-file edition
+   Palette: void #07030f · purple #9b5de5 · pink #ff6fb5
+            gold #ffd166 · blue #4cc9f0 · mist #f8f5ff
+   Display: 'Cormorant Garamond' (italic, emotional lines)
+   Headline: 'Cinzel' (carved, ceremonial)
+   Body: 'Poppins'
+   ========================================================= */
+
+:root{
+  --void:#07030f;
+  --void-2:#0d0620;
+  --purple:#9b5de5;
+  --purple-deep:#5b2a9e;
+  --pink:#ff6fb5;
+  --gold:#ffd166;
+  --blue:#4cc9f0;
+  --mist:#f8f5ff;
+  --mist-dim:rgba(248,245,255,0.68);
+  --glass:rgba(255,255,255,0.05);
+  --glass-border:rgba(255,255,255,0.14);
+  --ease-silk: cubic-bezier(.22,1,.36,1);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+html,body{
+  background:var(--void);
+  color:var(--mist);
+  font-family:'Poppins',sans-serif;
+  overflow-x:hidden;
+  width:100%;
+  min-height:100%;
+}
+body{position:relative;}
+
+::selection{background:var(--pink);color:var(--void);}
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--purple),var(--pink));border-radius:10px;}
+
+h1,h2,h3,.display{font-family:'Cinzel',serif; letter-spacing:.04em; font-weight:600;}
+.script, .shayari-line, .whisper{font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:500;}
+a{color:inherit;text-decoration:none;}
+
+/* ---------- Aurora background layer ---------- */
+.aurora{
+  position:fixed; inset:0; z-index:0; pointer-events:none;
+  background:
+    radial-gradient(ellipse 60% 40% at 20% 15%, rgba(155,93,229,.35), transparent 60%),
+    radial-gradient(ellipse 50% 35% at 80% 20%, rgba(255,111,181,.28), transparent 60%),
+    radial-gradient(ellipse 55% 45% at 50% 85%, rgba(76,201,240,.22), transparent 60%),
+    linear-gradient(180deg, var(--void) 0%, var(--void-2) 100%);
+  animation: auroraShift 22s ease-in-out infinite alternate;
+}
+@keyframes auroraShift{
+  0%{filter:hue-rotate(0deg) brightness(1);}
+  50%{filter:hue-rotate(15deg) brightness(1.08);}
+  100%{filter:hue-rotate(-10deg) brightness(1);}
+}
+canvas#particle-canvas{position:fixed; inset:0; z-index:1; pointer-events:none; width:100%; height:100%;}
+.page-wrap{position:relative; z-index:2;}
+
+/* ---------- Glass panels ---------- */
+.glass{
+  background:var(--glass); border:1px solid var(--glass-border);
+  backdrop-filter:blur(18px) saturate(140%); -webkit-backdrop-filter:blur(18px) saturate(140%);
+  border-radius:22px; box-shadow:0 8px 40px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.08);
+}
+
+.glow-purple{text-shadow:0 0 8px rgba(155,93,229,.9), 0 0 30px rgba(155,93,229,.5);}
+.glow-pink{text-shadow:0 0 8px rgba(255,111,181,.9), 0 0 30px rgba(255,111,181,.5);}
+.glow-gold{text-shadow:0 0 8px rgba(255,209,102,.9), 0 0 30px rgba(255,209,102,.5);}
+.glow-blue{text-shadow:0 0 8px rgba(76,201,240,.9), 0 0 30px rgba(76,201,240,.5);}
+
+/* ---------- Chapter nav ---------- */
+.chapter-nav{
+  position:fixed; top:0; left:0; right:0; z-index:50;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:18px 5vw; font-size:.72rem; letter-spacing:.18em; text-transform:uppercase;
+  color:var(--mist-dim); mix-blend-mode:screen;
+}
+.chapter-nav .mark{
+  width:9px;height:9px;border-radius:50%;
+  background:radial-gradient(circle,var(--gold),transparent 70%);
+  box-shadow:0 0 12px var(--gold); display:inline-block; margin-right:10px;
+  animation: pulseMark 2.4s ease-in-out infinite;
+}
+@keyframes pulseMark{0%,100%{opacity:.5;transform:scale(1);}50%{opacity:1;transform:scale(1.4);}}
+.chapter-nav .home-link{opacity:.7; transition:opacity .3s;}
+.chapter-nav .home-link:hover{opacity:1;}
+
+/* ---------- Continue button ---------- */
+.continue-wrap{position:relative; z-index:5; display:flex; flex-direction:column; align-items:center; gap:14px; padding:8vh 0 12vh;}
+.continue-btn{
+  position:relative; padding:16px 46px; border-radius:100px;
+  font-family:'Cinzel',serif; font-size:.85rem; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--mist); background:linear-gradient(120deg, rgba(155,93,229,.25), rgba(255,111,181,.25));
+  border:1px solid rgba(255,255,255,.25); cursor:pointer; overflow:hidden;
+  transition:transform .4s var(--ease-silk), box-shadow .4s var(--ease-silk); isolation:isolate;
+}
+.continue-btn::before{
+  content:""; position:absolute; inset:-2px; z-index:-1;
+  background:conic-gradient(from 0deg, var(--purple), var(--pink), var(--gold), var(--blue), var(--purple));
+  opacity:0; transition:opacity .4s; animation:spinGlow 4s linear infinite;
+}
+@keyframes spinGlow{to{transform:rotate(360deg);}}
+.continue-btn:hover{transform:translateY(-4px) scale(1.04); box-shadow:0 10px 40px rgba(155,93,229,.45);}
+.continue-btn:hover::before{opacity:.55;}
+.continue-hint{font-size:.65rem; letter-spacing:.15em; color:var(--mist-dim); text-transform:uppercase;}
+
+/* ---------- Section base ---------- */
+section{position:relative; min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:14vh 6vw 6vh; text-align:center;}
+.eyebrow{font-size:.72rem; letter-spacing:.3em; text-transform:uppercase; color:var(--gold); margin-bottom:18px; opacity:.85;}
+.big-title{font-size:clamp(2.4rem, 6vw, 5.2rem); line-height:1.05; margin-bottom:24px;}
+.lede{max-width:640px; font-size:clamp(1rem,2vw,1.2rem); color:var(--mist-dim); line-height:1.8;}
+
+.reveal{opacity:0; transform:translateY(40px); transition:opacity 1s var(--ease-silk), transform 1s var(--ease-silk);}
+.reveal.in{opacity:1; transform:translateY(0);}
+
+#cursor-glow{
+  position:fixed; width:280px; height:280px; border-radius:50%; pointer-events:none; z-index:3;
+  background:radial-gradient(circle, rgba(155,93,229,.16), transparent 70%);
+  transform:translate(-50%,-50%); transition:opacity .3s; mix-blend-mode:screen;
+}
+
+/* ---------- click burst particles ---------- */
+.burst-particle{position:fixed; z-index:60; pointer-events:none; font-size:1.1rem; transform:translate(-50%,-50%); animation-name:burstFly; animation-timing-function:cubic-bezier(.15,.8,.3,1); animation-fill-mode:forwards;}
+.burst-hearts::before{content:"❤";color:var(--pink);}
+.burst-sparkles::before{content:"✦";color:var(--gold);}
+.burst-stars::before{content:"✧";color:var(--blue);}
+@keyframes burstFly{
+  0%{opacity:1; transform:translate(-50%,-50%) translate(0,0) rotate(0) scale(.6);}
+  70%{opacity:1;}
+  100%{opacity:0; transform:translate(-50%,-50%) translate(var(--dx),var(--dy)) rotate(var(--rot)) scale(1.2);}
+}
+
+/* ===================== CHAPTER I — opening cinematic + hero ===================== */
+#cine{
+  position:fixed; inset:0; z-index:100; background:#000;
+  display:flex; align-items:center; justify-content:center; text-align:center;
+  transition:opacity 1.4s ease, visibility 1.4s ease;
+}
+#cine.done{opacity:0; visibility:hidden; pointer-events:none;}
+#cine-line{font-family:'Cormorant Garamond',serif; font-style:italic; font-size:clamp(1.4rem,3.4vw,2.6rem); color:var(--mist); max-width:80vw; opacity:0;}
+#cine-name{
+  font-family:'Cinzel',serif; font-weight:700; font-size:clamp(3rem,11vw,8rem); letter-spacing:.12em;
+  background:linear-gradient(120deg,var(--gold),var(--pink) 45%,var(--purple) 75%,var(--blue));
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  filter:drop-shadow(0 0 30px rgba(255,209,102,.55)); opacity:0; transform:scale(.7) rotateX(20deg); perspective:800px;
+}
+#skip-cine{
+  position:fixed; bottom:26px; right:26px; z-index:101; font-size:.65rem; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--mist-dim); background:transparent; border:1px solid var(--glass-border); padding:9px 16px; border-radius:100px; cursor:pointer;
+}
+.name-hero{font-size:clamp(3rem,10vw,7.5rem);}
+.subtitle-script{font-size:clamp(1.1rem,2.4vw,1.6rem); max-width:600px; margin:0 auto;}
+.hero-orb{
+  width:min(70vw,520px); aspect-ratio:1; margin:6vh auto 2vh; border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, rgba(255,255,255,.5), rgba(155,93,229,.35) 40%, rgba(255,111,181,.15) 65%, transparent 75%);
+  box-shadow:0 0 120px rgba(155,93,229,.5), 0 0 220px rgba(255,111,181,.25); position:relative;
+  animation: orbFloat 7s ease-in-out infinite;
+}
+@keyframes orbFloat{0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(-18px) scale(1.03);}}
+.hero-orb::after{content:""; position:absolute; inset:8%; border-radius:50%; border:1px solid rgba(255,255,255,.25); animation: orbSpin 16s linear infinite;}
+@keyframes orbSpin{to{transform:rotate(360deg);}}
+
+/* ===================== CHAPTER II — the message ===================== */
+.msg-block{max-width:680px;}
+.msg-line{font-family:'Cormorant Garamond',serif; font-style:italic; font-size:clamp(1.15rem,2.6vw,1.55rem); line-height:2; color:var(--mist-dim);}
+.msg-line.strong{color:var(--mist); font-size:clamp(1.3rem,3vw,1.8rem);}
+.word-fly span{display:inline-block; opacity:0; transform:translateY(24px) rotate(3deg);}
+
+/* ===================== CHAPTER III — funny ===================== */
+.joke-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(240px,1fr)); gap:22px; max-width:940px; width:100%;}
+.joke-card{padding:30px 24px; text-align:left; cursor:pointer; transition:transform .4s var(--ease-silk), box-shadow .4s var(--ease-silk); transform:rotate(var(--tilt,0deg));}
+.joke-card:hover{transform:rotate(0deg) translateY(-8px) scale(1.03); box-shadow:0 16px 50px rgba(255,111,181,.3);}
+.joke-card .emoji{font-size:2rem; display:block; margin-bottom:14px;}
+.joke-card p{font-size:1.02rem; line-height:1.6; color:var(--mist);}
+.warning-card{max-width:520px; padding:40px; border:1px dashed var(--gold); text-align:center;}
+.warning-card .eyebrow{color:var(--pink);}
+.stamp{display:inline-block; margin-top:18px; padding:8px 20px; border:2px solid var(--pink); border-radius:8px; font-family:'Cinzel',serif; letter-spacing:.15em; font-size:.75rem; color:var(--pink); transform:rotate(-6deg);}
+
+/* ===================== CHAPTER IV — verses ===================== */
+.verse{max-width:640px; margin:0 auto;}
+.verse p{font-family:'Cormorant Garamond',serif; font-style:italic; font-size:clamp(1.15rem,2.8vw,1.7rem); line-height:1.9; color:var(--mist-dim);}
+.v-fade p{opacity:0; transform:translateY(14px); transition:opacity 1s var(--ease-silk), transform 1s var(--ease-silk);}
+.v-fade.in p{opacity:1; transform:translateY(0);}
+.v-rotate p{opacity:0; transform:perspective(600px) rotateX(60deg); transform-origin:top center; transition:opacity .9s var(--ease-silk), transform .9s var(--ease-silk);}
+.v-rotate.in p{opacity:1; transform:perspective(600px) rotateX(0deg);}
+.handwritten{
+  font-family:'Caveat',cursive; font-size:clamp(1.8rem,4.2vw,2.6rem); color:var(--gold); line-height:1.6; display:inline-block;
+  -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 0%); mask-image:linear-gradient(90deg,#000 0%,#000 0%);
+}
+.handwritten.write{
+  -webkit-mask-image:linear-gradient(90deg,#000 100%,#000 100%); mask-image:linear-gradient(90deg,#000 100%,#000 100%);
+  transition:-webkit-mask-image 2.6s linear, mask-image 2.6s linear;
+}
+.glow-particles p{opacity:0; letter-spacing:.3em; filter:blur(6px); transition:opacity 1.4s ease, letter-spacing 1.4s var(--ease-silk), filter 1.4s ease;}
+.glow-particles.in p{opacity:1; letter-spacing:normal; filter:blur(0);}
+.divider{width:60px; height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent); margin:5vh auto;}
+
+/* ===================== CHAPTER V — truths ===================== */
+.quote-stack{max-width:720px; width:100%; display:flex; flex-direction:column; gap:26px;}
+.quote-card{padding:34px 40px; text-align:left; position:relative; overflow:hidden;}
+.quote-card::before{content:"“"; position:absolute; top:-10px; left:14px; font-family:'Cinzel',serif; font-size:5rem; color:rgba(255,255,255,.06);}
+.quote-card p{font-family:'Cormorant Garamond',serif; font-style:italic; font-size:clamp(1.1rem,2.4vw,1.5rem); line-height:1.7; color:var(--mist); position:relative; z-index:1;}
+.quote-card:nth-child(odd){align-self:flex-start; --tx:-4%;}
+.quote-card:nth-child(even){align-self:flex-end; --tx:4%;}
+.quote-card.reveal{transform:translateX(var(--tx,0)) translateY(50px);}
+.quote-card.reveal.in{transform:translateX(var(--tx,0)) translateY(0);}
+@media (max-width:720px){.quote-card:nth-child(odd),.quote-card:nth-child(even){align-self:center; --tx:0;}}
+
+/* ===================== CHAPTER VI — memory box ===================== */
+.memory-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:26px; max-width:960px; width:100%; perspective:1400px;}
+.mem-card{height:220px; position:relative; cursor:pointer;}
+.mem-inner{position:relative; width:100%; height:100%; transition:transform .8s var(--ease-silk); transform-style:preserve-3d;}
+.mem-card.open .mem-inner{transform:rotateY(180deg);}
+.mem-face{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; backface-visibility:hidden; border-radius:22px; padding:20px; text-align:center;}
+.mem-front{background:var(--glass); border:1px solid var(--glass-border); backdrop-filter:blur(18px);}
+.mem-front .icon{font-size:2.2rem; margin-bottom:12px;}
+.mem-front h3{font-size:1.05rem; letter-spacing:.05em;}
+.mem-back{transform:rotateY(180deg); background:linear-gradient(135deg, rgba(155,93,229,.35), rgba(255,111,181,.3)); border:1px solid rgba(255,255,255,.3); box-shadow:0 0 40px rgba(255,209,102,.3);}
+.mem-back p{font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.05rem; line-height:1.5;}
+.mem-card:hover .mem-inner{box-shadow:0 12px 40px rgba(155,93,229,.35);}
+.hint{font-size:.7rem; letter-spacing:.15em; text-transform:uppercase; color:var(--mist-dim); margin-top:8px;}
+
+/* ===================== CHAPTER VII — touch the magic ===================== */
+.heart-stage{position:relative; width:280px; height:250px; margin:5vh auto 3vh; cursor:pointer;}
+.big-heart{position:absolute; inset:0; filter:drop-shadow(0 0 40px rgba(255,111,181,.65)); animation:heartBeat 2.4s ease-in-out infinite; transition:transform .3s;}
+.heart-stage:hover .big-heart{transform:scale(1.05);}
+@keyframes heartBeat{0%,100%{transform:scale(1);}15%{transform:scale(1.08);}30%{transform:scale(1);}45%{transform:scale(1.1);}60%{transform:scale(1);}}
+.heart-msg{
+  position:fixed; left:50%; top:50%; transform:translate(-50%,-50%) scale(.8); z-index:70; text-align:center; opacity:0; pointer-events:none;
+  font-family:'Cinzel',serif; font-size:clamp(1.3rem,3vw,2rem); color:var(--gold); text-shadow:0 0 20px rgba(255,209,102,.7);
+  transition:opacity .8s var(--ease-silk), transform .8s var(--ease-silk);
+  background:rgba(7,3,15,.55); backdrop-filter:blur(10px); padding:26px 40px; border-radius:20px; border:1px solid rgba(255,255,255,.2);
+}
+.heart-msg.show{opacity:1; transform:translate(-50%,-50%) scale(1);}
+.tap-hint{font-size:.7rem; letter-spacing:.2em; text-transform:uppercase; color:var(--mist-dim); text-align:center; margin-top:6px;}
+
+.tree-stage{position:relative; width:min(90vw,560px); height:420px; margin:4vh auto;}
+.trunk{position:absolute; left:50%; bottom:0; width:22px; height:180px; background:linear-gradient(180deg,#3a2560,#1b0f33); border-radius:10px 10px 4px 4px; transform:translateX(-50%); box-shadow:0 0 20px rgba(155,93,229,.25);}
+.canopy{position:absolute; left:50%; bottom:150px; width:340px; height:260px; transform:translateX(-50%); border-radius:50%; background:radial-gradient(circle at 40% 35%, rgba(155,93,229,.5), rgba(91,42,158,.25) 55%, transparent 75%); filter:blur(2px);}
+.leaf{position:absolute; font-size:1.6rem; cursor:pointer; filter:drop-shadow(0 0 6px rgba(255,209,102,.7)); animation:leafSway 3.6s ease-in-out infinite; transition:transform .3s;}
+.leaf:hover{transform:scale(1.35);}
+@keyframes leafSway{0%,100%{transform:rotate(-6deg);}50%{transform:rotate(6deg);}}
+.wish-bubble{
+  position:absolute; max-width:200px; padding:12px 16px; font-size:.85rem; font-family:'Cormorant Garamond',serif; font-style:italic; color:var(--mist);
+  background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.22); border-radius:14px; backdrop-filter:blur(10px);
+  opacity:0; transform:translateY(10px) scale(.9); transition:opacity .5s, transform .5s; pointer-events:none; z-index:20;
+}
+.wish-bubble.show{opacity:1; transform:translateY(0) scale(1);}
+
+.surprise-btn{margin-top:2vh;}
+.surprise-fx{position:fixed; inset:0; z-index:65; pointer-events:none; overflow:hidden;}
+.fx-item{position:absolute; will-change:transform,opacity;}
+.fx-flower{font-size:1.6rem; animation:fxBloom 2.4s ease-out forwards;}
+@keyframes fxBloom{0%{opacity:0; transform:scale(0) rotate(0);}30%{opacity:1;}100%{opacity:0; transform:scale(1.4) rotate(180deg) translateY(-40px);}}
+.fx-butterfly{font-size:1.7rem; animation:fxFly 4s ease-in-out forwards;}
+@keyframes fxFly{
+  0%{opacity:0; transform:translate(0,0) rotate(0);}
+  10%{opacity:1;}
+  50%{transform:translate(var(--midx),var(--midy)) rotate(20deg);}
+  100%{opacity:0; transform:translate(var(--endx),var(--endy)) rotate(-15deg);}
+}
+.fx-feather{font-size:1.5rem; animation:fxFeather 3.6s ease-in-out forwards;}
+@keyframes fxFeather{
+  0%{opacity:0; transform:translateY(-10vh) rotate(0);}
+  10%{opacity:1;}
+  100%{opacity:0; transform:translateY(110vh) translateX(var(--sway)) rotate(360deg);}
+}
+.fx-rainbow{
+  position:fixed; inset:0;
+  background:linear-gradient(120deg, rgba(255,209,102,.25), rgba(255,111,181,.25), rgba(155,93,229,.25), rgba(76,201,240,.25));
+  opacity:0; animation:fxRainbowSweep 2.6s ease-in-out forwards; mix-blend-mode:screen;
+}
+@keyframes fxRainbowSweep{0%{opacity:0;}30%{opacity:1;}100%{opacity:0;}}
+.fx-portal{
+  position:fixed; left:50%; top:50%; width:40px; height:40px; border-radius:50%; transform:translate(-50%,-50%);
+  background:radial-gradient(circle, rgba(255,255,255,.9), rgba(155,93,229,.6) 40%, transparent 70%);
+  box-shadow:0 0 60px 20px rgba(155,93,229,.6); animation:fxPortal 2.2s ease-out forwards;
+}
+@keyframes fxPortal{0%{width:0;height:0;opacity:0;}30%{opacity:1;}60%{width:520px;height:520px;}100%{width:700px;height:700px;opacity:0;}}
+
+/* ===================== CHAPTER VIII — forever ===================== */
+.promise-lines p{font-family:'Cormorant Garamond',serif; font-style:italic; font-size:clamp(1.15rem,2.6vw,1.6rem); line-height:1.9; color:var(--mist-dim);}
+.promise-lines p.strong{color:var(--mist); font-size:clamp(1.3rem,3vw,1.9rem);}
+.moon-stage{position:relative; width:100%; height:60vh; display:flex; align-items:center; justify-content:center;}
+.moon{
+  width:min(38vw,260px); aspect-ratio:1; border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, #fff8e8, #ffe9b8 40%, #f2c879 70%, #d9a94f 100%);
+  box-shadow:0 0 80px 20px rgba(255,230,170,.55), 0 0 200px 60px rgba(255,209,102,.25); position:relative;
+  animation:moonRise 8s ease-in-out infinite alternate;
+}
+@keyframes moonRise{0%{transform:translateY(6px);}100%{transform:translateY(-6px);}}
+.moon::after{
+  content:""; position:absolute; inset:0; border-radius:50%;
+  background:
+    radial-gradient(circle at 30% 70%, rgba(0,0,0,.06) 8%, transparent 9%),
+    radial-gradient(circle at 65% 40%, rgba(0,0,0,.05) 10%, transparent 11%),
+    radial-gradient(circle at 55% 75%, rgba(0,0,0,.04) 6%, transparent 7%);
+}
+.final-title{
+  font-size:clamp(2.6rem,7vw,5.4rem);
+  background:linear-gradient(120deg,var(--gold),var(--pink) 50%,var(--purple));
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  filter:drop-shadow(0 0 24px rgba(255,209,102,.4));
+}
+.forever{font-family:'Cinzel',serif; letter-spacing:.3em; text-transform:uppercase; font-size:1rem; color:var(--mist-dim); margin-top:3vh;}
+.signature{margin-top:5vh; font-family:'Cormorant Garamond',serif; font-style:italic; color:var(--mist-dim); font-size:1.1rem;}
+.replay-link{display:inline-block; margin-top:4vh; font-size:.72rem; letter-spacing:.2em; text-transform:uppercase; color:var(--mist-dim); border-bottom:1px solid var(--glass-border); padding-bottom:4px;}
+
+@media (max-width:720px){
+  .chapter-nav{font-size:.62rem;padding:14px 5vw;}
+  section{padding:12vh 6vw 5vh;}
+  #cursor-glow{display:none;}
+}
+</style>
+</head>
+<body data-particles="stars,fireflies,hearts,sparkles">
+
+<div class="aurora"></div>
+<canvas id="particle-canvas"></canvas>
+<div id="cursor-glow"></div>
+
+<!-- ================= OPENING CINEMATIC ================= -->
+<div id="cine">
+  <div id="cine-line"></div>
+  <div id="cine-name">✨ NISTHA ✨</div>
+</div>
+<button id="skip-cine">Skip Intro ⟶</button>
+
+<!-- overlays used later in the journey -->
+<div class="heart-msg" id="heartMsg">Thank you for being my best friend.</div>
+<div class="surprise-fx" id="fxLayer"></div>
+
+<!-- ================= PERSISTENT CHAPTER NAV ================= -->
+<nav class="chapter-nav">
+  <span><span class="mark"></span><span id="chapterLabel">Chapter I — The Beginning</span></span>
+  <a href="#ch1" class="home-link">Constellation ✦</a>
+</nav>
+
+<div class="page-wrap">
+
+  <!-- ============================================================
+       CHAPTER I — THE BEGINNING
+  ============================================================ -->
+  <div class="chapter-block" id="ch1" data-chapter="Chapter I — The Beginning">
+    <section id="hero">
+      <p class="eyebrow reveal">Happy Friendship Day</p>
+      <div class="hero-orb"></div>
+      <h1 class="display name-hero glow-gold reveal">Nistha ❤️</h1>
+      <p class="script subtitle-script reveal">
+        Some people enter our lives and quietly change everything —
+        this whole little universe was built for one of them.
+      </p>
+    </section>
+
+    <section>
+      <p class="eyebrow reveal">Before we begin</p>
+      <h2 class="big-title glow-purple reveal">This isn't a webpage.</h2>
+      <p class="lede reveal">
+        It's eight chapters — a message, a joke, a verse, a truth, a memory,
+        a moment you can touch, and a promise. Scroll slowly. Some things
+        here only reveal themselves once.
+      </p>
+      <div class="continue-wrap reveal">
+        <a href="#ch2" class="continue-btn">Begin — Chapter II</a>
+        <span class="continue-hint">The Message ✦</span>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============================================================
+       CHAPTER II — THE MESSAGE
+  ============================================================ -->
+  <div class="chapter-block" id="ch2" data-chapter="Chapter II — The Message">
+    <section>
+      <p class="eyebrow reveal">A note, before anything else</p>
+      <h1 class="big-title glow-pink reveal word-fly" id="fly-title">Happy Friendship Day, Nistha ❤️</h1>
+    </section>
+
+    <section>
+      <div class="msg-block">
+        <p class="msg-line reveal">Thank you for being the beautiful soul you are.</p>
+        <p class="msg-line reveal">Thank you for every smile.</p>
+        <p class="msg-line reveal">Thank you for every laugh.</p>
+        <p class="msg-line reveal">Thank you for every memory.</p>
+        <p class="msg-line strong reveal" style="margin-top:2.2rem;">Life feels brighter because you're in it.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="msg-block">
+        <p class="msg-line reveal">May our friendship stay strong forever.</p>
+        <p class="msg-line reveal">Distance, time, and situations may change...</p>
+        <p class="msg-line strong reveal">but a true friend never leaves the heart.</p>
+        <p class="msg-line reveal" style="margin-top:2.2rem;">Promise me we'll always stay friends.</p>
+        <p class="msg-line strong reveal glow-gold">No matter what happens.</p>
+      </div>
+    </section>
+
+    <section>
+      <p class="eyebrow reveal">A wish, typed slowly</p>
+      <h2 class="display glow-purple reveal" id="typewriter" style="font-size:clamp(1.4rem,3.4vw,2.2rem); max-width:680px; min-height:9rem;"></h2>
+      <div class="continue-wrap reveal">
+        <a href="#ch3" class="continue-btn">Continue — Chapter III</a>
+        <span class="continue-hint">The Nonsense Clause ✦</span>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============================================================
+       CHAPTER III — THE NONSENSE CLAUSE
+  ============================================================ -->
+  <div class="chapter-block" id="ch3" data-chapter="Chapter III — The Nonsense Clause">
+    <section>
+      <p class="eyebrow reveal">Fair warning</p>
+      <h1 class="big-title glow-gold reveal">This chapter is not emotional. 😂</h1>
+      <p class="lede reveal">Tap a card. It'll giggle back at you.</p>
+    </section>
+
+    <section>
+      <div class="joke-grid">
+        <div class="joke-card glass reveal" style="--tilt:-2deg;"><span class="emoji">😂</span><p>Congratulations! You are now officially one year closer to becoming a wise grandma.</p></div>
+        <div class="joke-card glass reveal" style="--tilt:1.5deg;"><span class="emoji">🍰</span><p>Calories don't count today. Eat all the cake. Blame tomorrow.</p></div>
+        <div class="joke-card glass reveal" style="--tilt:-1deg;"><span class="emoji">🎂</span><p>Your age is simply increasing... but your craziness is still undefeated.</p></div>
+        <div class="joke-card glass reveal" style="--tilt:2deg;"><span class="emoji">🏆</span><p>Thanks for tolerating my nonsense. You deserve an award for handling me.</p></div>
+        <div class="joke-card glass reveal" style="--tilt:-1.5deg;"><span class="emoji">👑</span><p>If friendship had VIP members, you'd be the president. I'd just be the mascot.</p></div>
+        <div class="joke-card glass reveal" style="--tilt:1deg;"><span class="emoji">📎</span><p>You're officially stuck with me forever. Return policy expired years ago.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="warning-card glass reveal">
+        <p class="eyebrow">⚠️ Legal-ish Notice</p>
+        <p class="script" style="font-size:1.3rem;">Warning: this friendship cannot be cancelled,<br>refunded, paused, or muted.</p>
+        <span class="stamp">SEALED FOREVER</span>
+      </div>
+      <div class="continue-wrap reveal">
+        <a href="#ch4" class="continue-btn">Continue — Chapter IV</a>
+        <span class="continue-hint">Verses ✦</span>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============================================================
+       CHAPTER IV — VERSES
+  ============================================================ -->
+  <div class="chapter-block" id="ch4" data-chapter="Chapter IV — Verses">
+    <section>
+      <p class="eyebrow reveal">Some things are best said in verse</p>
+      <h1 class="big-title glow-purple reveal">For Nistha, in words that rhyme</h1>
+    </section>
+
+    <section>
+      <div class="verse v-fade reveal">
+        <p>Some friendships are written by destiny,</p>
+        <p>Some are created by time,</p>
+        <p>But ours became a beautiful chapter</p>
+        <p>that my heart never wants to end.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="divider reveal"></div>
+      <div class="verse v-rotate reveal">
+        <p>A friend like you isn't found every day.</p>
+        <p>Some become memories.</p>
+        <p>Some become lessons.</p>
+        <p>But you became family.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="divider reveal"></div>
+      <div class="verse glow-particles reveal">
+        <p>The world keeps changing,</p>
+        <p>people keep changing,</p>
+        <p>time keeps changing —</p>
+        <p style="color:var(--gold);">but I hope our friendship never changes.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="verse" style="text-align:center;">
+        <p class="eyebrow reveal">Written by hand, just for you</p>
+        <span class="handwritten" id="hw">Dosti ka rishta phoolon sa mehka rahe,<br>har din tera chehra yun hi hasta rahe.</span>
+      </div>
+      <div class="continue-wrap reveal">
+        <a href="#ch5" class="continue-btn">Continue — Chapter V</a>
+        <span class="continue-hint">Truths ✦</span>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============================================================
+       CHAPTER V — TRUTHS
+  ============================================================ -->
+  <div class="chapter-block" id="ch5" data-chapter="Chapter V — Truths">
+    <section>
+      <p class="eyebrow reveal">A few things I believe</p>
+      <h1 class="big-title glow-blue reveal">Small truths about friendship</h1>
+    </section>
+
+    <section>
+      <div class="quote-stack">
+        <div class="quote-card glass reveal"><p>A real friend is someone who stays, even when life gives them every reason to leave.</p></div>
+        <div class="quote-card glass reveal"><p>The richest people aren't those with money. They're the ones with true friends.</p></div>
+        <div class="quote-card glass reveal"><p>Friendship isn't measured in years. It's measured in unforgettable moments.</p></div>
+        <div class="quote-card glass reveal"><p>A best friend is the home your heart chooses.</p></div>
+      </div>
+      <div class="continue-wrap reveal">
+        <a href="#ch6" class="continue-btn">Continue — Chapter VI</a>
+        <span class="continue-hint">The Memory Box ✦</span>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============================================================
+       CHAPTER VI — THE MEMORY BOX
+  ============================================================ -->
+  <div class="chapter-block" id="ch6" data-chapter="Chapter VI — The Memory Box">
+    <section>
+      <p class="eyebrow reveal">Tap each one open</p>
+      <h1 class="big-title glow-gold reveal">A box of memories</h1>
+      <p class="lede reveal">Five little boxes. Open them in any order you like.</p>
+    </section>
+
+    <section>
+      <div class="memory-grid">
+        <div class="mem-card reveal">
+          <div class="mem-inner">
+            <div class="mem-face mem-front"><span class="icon">✨</span><h3>Our Laughs</h3><span class="hint">tap to open</span></div>
+            <div class="mem-face mem-back"><p>The kind of laughing that makes no sound come out — over absolutely nothing.</p></div>
+          </div>
+        </div>
+        <div class="mem-card reveal">
+          <div class="mem-inner">
+            <div class="mem-face mem-front"><span class="icon">✨</span><h3>Crazy Moments</h3><span class="hint">tap to open</span></div>
+            <div class="mem-face mem-back"><p>The ones we swore we'd never tell anyone — and still bring up anyway.</p></div>
+          </div>
+        </div>
+        <div class="mem-card reveal">
+          <div class="mem-inner">
+            <div class="mem-face mem-front"><span class="icon">✨</span><h3>Endless Talks</h3><span class="hint">tap to open</span></div>
+            <div class="mem-face mem-back"><p>Conversations that started at nothing and somehow lasted for hours.</p></div>
+          </div>
+        </div>
+        <div class="mem-card reveal">
+          <div class="mem-inner">
+            <div class="mem-face mem-front"><span class="icon">✨</span><h3>Random Memories</h3><span class="hint">tap to open</span></div>
+            <div class="mem-face mem-back"><p>The small, silly, unplanned moments that somehow became the ones I remember most.</p></div>
+          </div>
+        </div>
+        <div class="mem-card reveal">
+          <div class="mem-inner">
+            <div class="mem-face mem-front"><span class="icon">✨</span><h3>Future Adventures</h3><span class="hint">tap to open</span></div>
+            <div class="mem-face mem-back"><p>All the ones we haven't had yet — I'm keeping this box open for those.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="continue-wrap reveal">
+        <a href="#ch7" class="continue-btn">Continue — Chapter VII</a>
+        <span class="continue-hint">Touch the Magic ✦</span>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============================================================
+       CHAPTER VII — TOUCH THE MAGIC
+  ============================================================ -->
+  <div class="chapter-block" id="ch7" data-chapter="Chapter VII — Touch the Magic">
+    <section>
+      <p class="eyebrow reveal">Something you can actually touch</p>
+      <h1 class="big-title glow-pink reveal">Tap the heart</h1>
+      <div class="heart-stage reveal" id="heartStage">
+        <svg viewBox="0 0 100 90" class="big-heart">
+          <defs>
+            <linearGradient id="hg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ff6fb5"/>
+              <stop offset="100%" stop-color="#9b5de5"/>
+            </linearGradient>
+          </defs>
+          <path d="M50 85 C10 55 0 30 0 15 C0 0 20 -5 35 5 C42 10 47 18 50 25 C53 18 58 10 65 5 C80 -5 100 0 100 15 C100 30 90 55 50 85 Z" fill="url(#hg)"/>
+        </svg>
+      </div>
+      <p class="tap-hint reveal">tap it as many times as you want</p>
+    </section>
+
+    <section>
+      <p class="eyebrow reveal">A tree that remembers wishes</p>
+      <h2 class="big-title glow-purple reveal" style="font-size:clamp(1.8rem,4vw,3rem);">Click a leaf</h2>
+      <div class="tree-stage reveal" id="treeStage">
+        <div class="canopy"></div>
+        <div class="trunk"></div>
+      </div>
+    </section>
+
+    <section>
+      <p class="eyebrow reveal">One more thing</p>
+      <h2 class="big-title glow-gold reveal" style="font-size:clamp(1.8rem,4vw,3rem);">Need a surprise?</h2>
+      <p class="lede reveal">Tap the button below. It's never the same twice.</p>
+      <button class="continue-btn surprise-btn reveal" id="surpriseBtn" style="border:none;">✦ Surprise Me ✦</button>
+
+      <div class="continue-wrap reveal">
+        <a href="#ch8" class="continue-btn">Continue — Chapter VIII</a>
+        <span class="continue-hint">Forever ✦</span>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============================================================
+       CHAPTER VIII — FOREVER
+  ============================================================ -->
+  <div class="chapter-block" id="ch8" data-chapter="Chapter VIII — Forever">
+    <section>
+      <p class="eyebrow reveal">One last promise</p>
+      <div class="promise-lines reveal" style="max-width:620px;">
+        <p>Life will keep changing.</p>
+        <p>We'll grow. We'll become busy. We'll chase dreams.</p>
+        <p class="strong">But I hope whenever we remember these days, we'll smile.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="promise-lines reveal" style="max-width:560px;">
+        <p class="strong glow-gold">I'll always be grateful that I got a friend like you.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="moon-stage reveal">
+        <div class="moon"></div>
+      </div>
+      <h1 class="final-title reveal">❤️<br>Happy Friendship Day<br>Nistha<br>❤️</h1>
+      <p class="lede reveal" style="margin-top:2.4vh;">You'll always have a special place in my heart as my dearest friend.</p>
+      <p class="forever reveal">Forever Friends ♾️</p>
+      <p class="signature reveal">— written with all my heart, for you</p>
+      <a href="#ch1" class="replay-link reveal">↻ Watch it again from the beginning</a>
+    </section>
+  </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+<script>
+/* =========================================================
+   SHARED RUNTIME — particle universe, reveal-on-scroll,
+   cursor glow, click-burst helper
+   ========================================================= */
+(function(){
+  const canvas = document.getElementById('particle-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, DPR;
+  function resize(){
+    DPR = Math.min(window.devicePixelRatio||1, 2);
+    W = canvas.width = innerWidth*DPR;
+    H = canvas.height = innerHeight*DPR;
+    canvas.style.width = innerWidth+'px';
+    canvas.style.height = innerHeight+'px';
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  window.addEventListener('pointermove', e=>{
+    const glow = document.getElementById('cursor-glow');
+    if(glow){ glow.style.left = e.clientX+'px'; glow.style.top = e.clientY+'px'; }
+  });
+
+  const wanted = (document.body.dataset.particles || 'stars,fireflies').split(',').map(s=>s.trim());
+  const rand = (a,b)=> a + Math.random()*(b-a);
+
+  class Star{
+    constructor(){this.reset();}
+    reset(){ this.x=rand(0,innerWidth); this.y=rand(0,innerHeight); this.r=rand(.4,1.8); this.baseA=rand(.25,1); this.tw=rand(1,3); this.phase=rand(0,Math.PI*2); }
+    draw(t){
+      const a = this.baseA * (0.5+0.5*Math.sin(t/1000*this.tw + this.phase));
+      ctx.beginPath(); ctx.arc(this.x*DPR, this.y*DPR, this.r*DPR, 0, Math.PI*2);
+      ctx.fillStyle = `rgba(248,245,255,${a})`; ctx.fill();
+    }
+  }
+
+  class Firefly{
+    constructor(){this.reset();}
+    reset(){ this.x=rand(0,innerWidth); this.y=rand(0,innerHeight); this.vx=rand(-.2,.2); this.vy=rand(-.25,-.05); this.r=rand(1,2.6); this.hue = Math.random()>.5 ? '255,209,102' : '255,111,181'; this.phase=rand(0,Math.PI*2); }
+    draw(t){
+      this.x += this.vx + Math.sin(t/1400+this.phase)*0.15;
+      this.y += this.vy;
+      if(this.y < -20){ this.reset(); this.y = innerHeight+20; }
+      if(this.x<-20||this.x>innerWidth+20) this.reset();
+      const a = 0.4+0.5*Math.sin(t/500+this.phase);
+      ctx.beginPath(); ctx.arc(this.x*DPR,this.y*DPR,this.r*DPR*2.2,0,Math.PI*2);
+      ctx.fillStyle = `rgba(${this.hue},${a*0.15})`; ctx.fill();
+      ctx.beginPath(); ctx.arc(this.x*DPR,this.y*DPR,this.r*DPR,0,Math.PI*2);
+      ctx.fillStyle = `rgba(${this.hue},${a})`; ctx.fill();
+    }
+  }
+
+  function heartPath(cx,cy,size){
+    ctx.beginPath();
+    const s=size;
+    ctx.moveTo(cx, cy+s*0.3);
+    ctx.bezierCurveTo(cx, cy, cx-s, cy, cx-s, cy+s*0.35);
+    ctx.bezierCurveTo(cx-s, cy+s*0.75, cx, cy+s*1.05, cx, cy+s*1.4);
+    ctx.bezierCurveTo(cx, cy+s*1.05, cx+s, cy+s*0.75, cx+s, cy+s*0.35);
+    ctx.bezierCurveTo(cx+s, cy, cx, cy, cx, cy+s*0.3);
+    ctx.closePath();
+  }
+
+  class Heart{
+    constructor(){this.reset();}
+    reset(){ this.x=rand(0,innerWidth); this.y=innerHeight+rand(0,200); this.size=rand(4,11); this.vy=rand(.25,.7); this.drift=rand(-.4,.4); this.phase=rand(0,Math.PI*2); this.hue = Math.random()>.5 ? '255,111,181' : '155,93,229'; this.a=rand(.35,.8); }
+    draw(t){
+      this.y -= this.vy;
+      this.x += Math.sin(t/1000+this.phase)*this.drift;
+      if(this.y < -30) this.reset();
+      ctx.save(); ctx.translate(this.x*DPR,this.y*DPR); ctx.scale(DPR,DPR);
+      ctx.fillStyle = `rgba(${this.hue},${this.a})`;
+      heartPath(0,0,this.size); ctx.fill(); ctx.restore();
+    }
+  }
+
+  class Sparkle{
+    constructor(){this.reset();}
+    reset(){ this.x=rand(0,innerWidth); this.y=rand(0,innerHeight); this.r=rand(.6,1.6); this.life=0; this.max=rand(60,160); }
+    draw(){
+      this.life++;
+      if(this.life>this.max){ this.reset(); this.life=0; }
+      const p = this.life/this.max;
+      const a = Math.sin(p*Math.PI);
+      ctx.beginPath(); ctx.arc(this.x*DPR,this.y*DPR,this.r*DPR,0,Math.PI*2);
+      ctx.fillStyle = `rgba(255,255,255,${a*0.9})`;
+      ctx.shadowColor = 'rgba(255,255,255,.9)'; ctx.shadowBlur = 6*DPR;
+      ctx.fill(); ctx.shadowBlur = 0;
+    }
+  }
+
+  const pools = {};
+  if(wanted.includes('stars')) pools.stars = Array.from({length:140},()=>new Star());
+  if(wanted.includes('fireflies')) pools.fireflies = Array.from({length:26},()=>new Firefly());
+  if(wanted.includes('hearts')) pools.hearts = Array.from({length:22},()=>new Heart());
+  if(wanted.includes('sparkles')) pools.sparkles = Array.from({length:70},()=>new Sparkle());
+
+  function loop(t){
+    ctx.clearRect(0,0,W,H);
+    Object.values(pools).forEach(pool=> pool.forEach(p=> p.draw(t)));
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+
+  // scroll reveal
+  const revealObserver = new IntersectionObserver((entries)=>{
+    entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); } });
+  }, {threshold:.2});
+  document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
+
+  // click-burst helper used by the interactive chapter
+  window.NISTHA_burst = function(x,y,count=40,kind='hearts'){
+    for(let i=0;i<count;i++){
+      const el = document.createElement('div');
+      el.className = 'burst-particle burst-'+kind;
+      el.style.left = x+'px'; el.style.top = y+'px';
+      const angle = Math.random()*Math.PI*2;
+      const dist = 60+Math.random()*220;
+      el.style.setProperty('--dx', Math.cos(angle)*dist+'px');
+      el.style.setProperty('--dy', Math.sin(angle)*dist+'px');
+      el.style.setProperty('--rot', (Math.random()*720-360)+'deg');
+      el.style.animationDuration = (0.9+Math.random()*0.9)+'s';
+      document.body.appendChild(el);
+      setTimeout(()=>el.remove(), 2000);
+    }
+  };
+})();
+
+/* =========================================================
+   CHAPTER SCROLL SPY — keeps the top nav label in sync
+   ========================================================= */
+(function(){
+  const blocks = document.querySelectorAll('.chapter-block');
+  const label = document.getElementById('chapterLabel');
+  const spy = new IntersectionObserver((entries)=>{
+    entries.forEach(en=>{ if(en.isIntersecting){ label.textContent = en.target.dataset.chapter; } });
+  }, {threshold:0, rootMargin:'-48% 0px -48% 0px'});
+  blocks.forEach(b=>spy.observe(b));
+})();
+
+/* =========================================================
+   CHAPTER I — opening cinematic sequence
+   ========================================================= */
+(function(){
+  const lineEl = document.getElementById('cine-line');
+  const nameEl = document.getElementById('cine-name');
+  const cine = document.getElementById('cine');
+  const skipBtn = document.getElementById('skip-cine');
+
+  const lines = [
+    "Some people enter our lives...",
+    "...and quietly change everything.",
+    "One of those people...",
+    "...is you."
+  ];
+
+  function typeLine(text, speed=45){
+    return new Promise(resolve=>{
+      lineEl.textContent = '';
+      gsap.set(lineEl,{opacity:1});
+      let i=0;
+      const int = setInterval(()=>{
+        lineEl.textContent += text[i];
+        i++;
+        if(i>=text.length){ clearInterval(int); resolve(); }
+      }, speed);
+    });
+  }
+
+  async function playCinematic(){
+    if(document.body.dataset.cineSkipped) return;
+    await new Promise(r=>setTimeout(r,600));
+    for(const line of lines){
+      await typeLine(line);
+      await new Promise(r=>setTimeout(r,1400));
+      await gsap.to(lineEl,{opacity:0,duration:.6});
+      await new Promise(r=>setTimeout(r,200));
+    }
+    gsap.to(nameEl,{
+      opacity:1, scale:1, rotateX:0, duration:1.6, ease:'power3.out',
+      onStart:()=>{
+        if(window.confetti){
+          confetti({particleCount:120, spread:100, startVelocity:45, colors:['#ffd166','#ff6fb5','#9b5de5','#4cc9f0'], origin:{y:0.5}});
+        }
+      }
+    });
+    await new Promise(r=>setTimeout(r,2400));
+    gsap.to(cine,{opacity:0, duration:1.2, onComplete:()=>{
+      cine.classList.add('done');
+      if(window.confetti){
+        confetti({particleCount:200, spread:160, startVelocity:55, colors:['#ffd166','#ff6fb5','#9b5de5','#4cc9f0','#f8f5ff']});
+      }
+    }});
+  }
+
+  function endCinematicNow(){
+    document.body.dataset.cineSkipped = '1';
+    gsap.killTweensOf([lineEl,nameEl,cine]);
+    cine.classList.add('done');
+  }
+  skipBtn.addEventListener('click', endCinematicNow);
+  playCinematic();
+})();
+
+/* =========================================================
+   CHAPTER II — word-fly title + typewriter wish
+   ========================================================= */
+(function(){
+  const flyTitle = document.getElementById('fly-title');
+  const words = flyTitle.textContent.trim().split(' ');
+  flyTitle.innerHTML = words.map(w=>`<span>${w}</span>`).join(' ');
+  const spans = flyTitle.querySelectorAll('span');
+
+  const flyIO = new IntersectionObserver((entries)=>{
+    entries.forEach(en=>{
+      if(en.isIntersecting){
+        spans.forEach((s,i)=>{
+          setTimeout(()=>{
+            s.style.transition = 'opacity .8s cubic-bezier(.22,1,.36,1), transform .8s cubic-bezier(.22,1,.36,1)';
+            s.style.opacity = 1;
+            s.style.transform = 'translateY(0) rotate(0)';
+          }, i*120);
+        });
+        flyIO.disconnect();
+      }
+    });
+  },{threshold:.5});
+  flyIO.observe(flyTitle);
+
+  const wishText = "Endless happiness. Endless success. Endless smiles. Endless adventures. Endless peace. May every dream of yours come true.";
+  const twEl = document.getElementById('typewriter');
+  let started = false;
+  const twObserver = new IntersectionObserver((entries)=>{
+    entries.forEach(en=>{
+      if(en.isIntersecting && !started){
+        started = true;
+        let i=0;
+        const int = setInterval(()=>{
+          twEl.textContent += wishText[i];
+          i++;
+          if(i>=wishText.length) clearInterval(int);
+        }, 35);
+        twObserver.disconnect();
+      }
+    });
+  },{threshold:.4});
+  twObserver.observe(twEl);
+})();
+
+/* =========================================================
+   CHAPTER III — joke card taps
+   ========================================================= */
+(function(){
+  document.querySelectorAll('.joke-card').forEach(card=>{
+    card.addEventListener('click', ()=>{
+      const rect = card.getBoundingClientRect();
+      window.NISTHA_burst(rect.left+rect.width/2, rect.top+rect.height/2, 22, 'sparkles');
+      card.animate([
+        {transform:'rotate(0deg) scale(1)'},
+        {transform:'rotate(-4deg) scale(1.06)'},
+        {transform:'rotate(3deg) scale(1.06)'},
+        {transform:'rotate(0deg) scale(1)'}
+      ], {duration:500, easing:'ease-in-out'});
+    });
+  });
+})();
+
+/* =========================================================
+   CHAPTER IV — handwritten ink reveal
+   ========================================================= */
+(function(){
+  const hw = document.getElementById('hw');
+  const hwObserver = new IntersectionObserver((entries)=>{
+    entries.forEach(en=>{
+      if(en.isIntersecting){ hw.classList.add('write'); hwObserver.disconnect(); }
+    });
+  }, {threshold:.5});
+  hwObserver.observe(hw);
+})();
+
+/* =========================================================
+   CHAPTER VI — flippable memory cards
+   ========================================================= */
+(function(){
+  document.querySelectorAll('.mem-card').forEach(card=>{
+    card.addEventListener('click', ()=>{
+      card.classList.toggle('open');
+      if(card.classList.contains('open')){
+        const rect = card.getBoundingClientRect();
+        window.NISTHA_burst(rect.left+rect.width/2, rect.top+rect.height/2, 16, 'sparkles');
+      }
+    });
+  });
+})();
+
+/* =========================================================
+   CHAPTER VII — interactive heart, wish tree, surprises
+   ========================================================= */
+(function(){
+  const heartStage = document.getElementById('heartStage');
+  const heartMsg = document.getElementById('heartMsg');
+  heartStage.addEventListener('click', ()=>{
+    const rect = heartStage.getBoundingClientRect();
+    window.NISTHA_burst(rect.left+rect.width/2, rect.top+rect.height/2, 90, 'hearts');
+    if(window.confetti){
+      confetti({particleCount:60, spread:120, startVelocity:35, colors:['#ff6fb5','#9b5de5','#ffd166'], origin:{x:0.5,y:0.6}});
+    }
+    heartMsg.classList.add('show');
+    clearTimeout(window._hmTimeout);
+    window._hmTimeout = setTimeout(()=>heartMsg.classList.remove('show'), 2200);
+  });
+
+  const treeStage = document.getElementById('treeStage');
+  const wishes = [
+    "May you laugh until your stomach hurts.",
+    "May every hard day end with something good.",
+    "May you always find your way back to peace.",
+    "May the people who deserve you never leave.",
+    "May your dreams grow louder than your doubts.",
+    "May you always have someone to call at 2am.",
+    "May this year surprise you in the best way.",
+    "May you never stop believing in your own magic."
+  ];
+  const leafPositions = [
+    {left:'20%', top:'18%'}, {left:'40%', top:'6%'}, {left:'60%', top:'10%'},
+    {left:'76%', top:'24%'}, {left:'14%', top:'40%'}, {left:'50%', top:'30%'},
+    {left:'82%', top:'44%'}, {left:'30%', top:'52%'}
+  ];
+  leafPositions.forEach((pos,i)=>{
+    const leaf = document.createElement('div');
+    leaf.className = 'leaf';
+    leaf.textContent = '🍃';
+    leaf.style.left = pos.left; leaf.style.top = pos.top;
+    leaf.style.animationDelay = (i*0.3)+'s';
+    treeStage.appendChild(leaf);
+
+    const bubble = document.createElement('div');
+    bubble.className = 'wish-bubble';
+    bubble.textContent = wishes[i % wishes.length];
+    bubble.style.left = pos.left; bubble.style.top = `calc(${pos.top} + 34px)`;
+    treeStage.appendChild(bubble);
+
+    leaf.addEventListener('click', ()=>{
+      document.querySelectorAll('.wish-bubble').forEach(b=> b!==bubble && b.classList.remove('show'));
+      bubble.classList.toggle('show');
+      const r = leaf.getBoundingClientRect();
+      window.NISTHA_burst(r.left+r.width/2, r.top+r.height/2, 10, 'stars');
+    });
+  });
+
+  const fxLayer = document.getElementById('fxLayer');
+  function spawn(el, life){ fxLayer.appendChild(el); setTimeout(()=>el.remove(), life); }
+
+  function bloomFlowers(){
+    for(let i=0;i<18;i++){
+      const el = document.createElement('div');
+      el.className = 'fx-item fx-flower';
+      el.textContent = ['🌸','🌷','🌼','🌺'][Math.floor(Math.random()*4)];
+      el.style.left = Math.random()*100+'vw';
+      el.style.top = (60+Math.random()*35)+'vh';
+      el.style.animationDelay = (Math.random()*0.6)+'s';
+      spawn(el, 3000);
+    }
+  }
+  function flyButterflies(){
+    for(let i=0;i<10;i++){
+      const el = document.createElement('div');
+      el.className = 'fx-item fx-butterfly';
+      el.textContent = '🦋';
+      el.style.left = Math.random()*100+'vw';
+      el.style.top = Math.random()*100+'vh';
+      el.style.setProperty('--midx', (Math.random()*200-100)+'px');
+      el.style.setProperty('--midy', (Math.random()*-150)+'px');
+      el.style.setProperty('--endx', (Math.random()*300-150)+'px');
+      el.style.setProperty('--endy', (Math.random()*-260-40)+'px');
+      spawn(el, 4200);
+    }
+  }
+  function fallFeathers(){
+    for(let i=0;i<16;i++){
+      const el = document.createElement('div');
+      el.className = 'fx-item fx-feather';
+      el.textContent = '🪶';
+      el.style.left = Math.random()*100+'vw';
+      el.style.setProperty('--sway', (Math.random()*160-80)+'px');
+      el.style.animationDelay = (Math.random()*0.8)+'s';
+      spawn(el, 4200);
+    }
+  }
+  function burstStars(){
+    if(window.confetti){
+      confetti({particleCount:90, spread:130, startVelocity:50, colors:['#4cc9f0','#f8f5ff','#ffd166'], shapes:['star'], scalar:1.1});
+    }
+  }
+  function rainbowSweep(){
+    const el = document.createElement('div');
+    el.className = 'fx-item fx-rainbow';
+    spawn(el, 2700);
+  }
+  function openPortal(){
+    const el = document.createElement('div');
+    el.className = 'fx-portal';
+    spawn(el, 2300);
+    setTimeout(burstStars, 900);
+  }
+  function confettiCannon(){
+    if(window.confetti){
+      confetti({particleCount:160, spread:100, startVelocity:60, origin:{x:0.1,y:0.9}, colors:['#ff6fb5','#9b5de5','#ffd166']});
+      confetti({particleCount:160, spread:100, startVelocity:60, origin:{x:0.9,y:0.9}, colors:['#ff6fb5','#9b5de5','#ffd166']});
+    }
+  }
+  function fireworksEffect(){
+    if(!window.confetti) return;
+    let count = 0;
+    const int = setInterval(()=>{
+      confetti({particleCount:70, startVelocity:45, spread:360, origin:{x:Math.random(), y:Math.random()*0.5}, colors:['#ffd166','#ff6fb5','#9b5de5','#4cc9f0']});
+      count++;
+      if(count>=3) clearInterval(int);
+    }, 400);
+  }
+
+  const effects = [bloomFlowers, flyButterflies, fallFeathers, burstStars, rainbowSweep, openPortal, confettiCannon, fireworksEffect];
+  let lastIndex = -1;
+  document.getElementById('surpriseBtn').addEventListener('click', ()=>{
+    let idx = Math.floor(Math.random()*effects.length);
+    if(idx===lastIndex) idx = (idx+1)%effects.length;
+    lastIndex = idx;
+    effects[idx]();
+  });
+})();
+</script>
+</body>
+</html>

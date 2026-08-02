@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter III — The Nonsense Clause | For Nistha</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .joke-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(240px,1fr));
+    gap:22px;
+    max-width:940px;
+    width:100%;
+  }
+  .joke-card{
+    padding:30px 24px;
+    text-align:left;
+    cursor:pointer;
+    transition:transform .4s var(--ease-silk), box-shadow .4s var(--ease-silk);
+    transform:rotate(var(--tilt,0deg));
+  }
+  .joke-card:hover{transform:rotate(0deg) translateY(-8px) scale(1.03); box-shadow:0 16px 50px rgba(255,111,181,.3);}
+  .joke-card .emoji{font-size:2rem; display:block; margin-bottom:14px;}
+  .joke-card p{font-size:1.02rem; line-height:1.6; color:var(--mist);}
+  .warning-card{
+    max-width:520px;
+    padding:40px;
+    border:1px dashed var(--gold);
+    text-align:center;
+  }
+  .warning-card .eyebrow{color:var(--pink);}
+  .stamp{
+    display:inline-block; margin-top:18px;
+    padding:8px 20px; border:2px solid var(--pink); border-radius:8px;
+    font-family:'Cinzel',serif; letter-spacing:.15em; font-size:.75rem;
+    color:var(--pink); transform:rotate(-6deg);
+  }
+</style>
+</head>
+<body data-particles="stars,sparkles">
+
+<div class="aurora"></div>
+<canvas id="particle-canvas"></canvas>
+<div id="cursor-glow"></div>
+
+<div class="page-wrap">
+  <nav class="chapter-nav">
+    <span><span class="mark"></span>Chapter III — The Nonsense Clause</span>
+    <a href="index.html" class="home-link">Constellation ✦</a>
+  </nav>
+
+  <section>
+    <p class="eyebrow reveal">Fair warning</p>
+    <h1 class="big-title glow-gold reveal">This chapter is not emotional. 😂</h1>
+    <p class="lede reveal">Tap a card. It'll giggle back at you.</p>
+  </section>
+
+  <section>
+    <div class="joke-grid">
+      <div class="joke-card glass reveal" style="--tilt:-2deg;"><span class="emoji">😂</span><p>Congratulations! You are now officially one year closer to becoming a wise grandma.</p></div>
+      <div class="joke-card glass reveal" style="--tilt:1.5deg;"><span class="emoji">🍰</span><p>Calories don't count today. Eat all the cake. Blame tomorrow.</p></div>
+      <div class="joke-card glass reveal" style="--tilt:-1deg;"><span class="emoji">🎂</span><p>Your age is simply increasing... but your craziness is still undefeated.</p></div>
+      <div class="joke-card glass reveal" style="--tilt:2deg;"><span class="emoji">🏆</span><p>Thanks for tolerating my nonsense. You deserve an award for handling me.</p></div>
+      <div class="joke-card glass reveal" style="--tilt:-1.5deg;"><span class="emoji">👑</span><p>If friendship had VIP members, you'd be the president. I'd just be the mascot.</p></div>
+      <div class="joke-card glass reveal" style="--tilt:1deg;"><span class="emoji">📎</span><p>You're officially stuck with me forever. Return policy expired years ago.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="warning-card glass reveal">
+      <p class="eyebrow">⚠️ Legal-ish Notice</p>
+      <p class="script" style="font-size:1.3rem;">Warning: this friendship cannot be cancelled,<br>refunded, paused, or muted.</p>
+      <span class="stamp">SEALED FOREVER</span>
+    </div>
+    <div class="continue-wrap reveal">
+      <a href="shayari.html" class="continue-btn">Continue — Chapter IV</a>
+      <span class="continue-hint">Verses ✦</span>
+    </div>
+  </section>
+</div>
+
+<script src="shared.js"></script>
+<script>
+  document.querySelectorAll('.joke-card').forEach(card=>{
+    card.addEventListener('click', (e)=>{
+      const rect = card.getBoundingClientRect();
+      window.NISTHA_burst(rect.left+rect.width/2, rect.top+rect.height/2, 22, 'sparkles');
+      card.animate([
+        {transform:'rotate(0deg) scale(1)'},
+        {transform:'rotate(-4deg) scale(1.06)'},
+        {transform:'rotate(3deg) scale(1.06)'},
+        {transform:'rotate(0deg) scale(1)'}
+      ], {duration:500, easing:'ease-in-out'});
+    });
+  });
+</script>
+</body>
+</html>

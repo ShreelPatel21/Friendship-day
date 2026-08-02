@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Nistha — A Friendship Constellation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  #cine{
+    position:fixed; inset:0; z-index:100;
+    background:#000;
+    display:flex; align-items:center; justify-content:center;
+    text-align:center;
+    transition:opacity 1.4s ease, visibility 1.4s ease;
+  }
+  #cine.done{opacity:0; visibility:hidden; pointer-events:none;}
+  #cine-line{
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-size:clamp(1.4rem,3.4vw,2.6rem);
+    color:var(--mist);
+    max-width:80vw;
+    opacity:0;
+  }
+  #cine-name{
+    font-family:'Cinzel',serif;
+    font-weight:700;
+    font-size:clamp(3rem,11vw,8rem);
+    letter-spacing:.12em;
+    background:linear-gradient(120deg,var(--gold),var(--pink) 45%,var(--purple) 75%,var(--blue));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter:drop-shadow(0 0 30px rgba(255,209,102,.55));
+    opacity:0;
+    transform:scale(.7) rotateX(20deg);
+    perspective:800px;
+  }
+  #skip-cine{
+    position:fixed; bottom:26px; right:26px; z-index:101;
+    font-size:.65rem; letter-spacing:.2em; text-transform:uppercase;
+    color:var(--mist-dim); background:transparent; border:1px solid var(--glass-border);
+    padding:9px 16px; border-radius:100px; cursor:pointer;
+  }
+
+  .name-hero{font-size:clamp(3rem,10vw,7.5rem);}
+  .subtitle-script{font-size:clamp(1.1rem,2.4vw,1.6rem); max-width:600px; margin:0 auto;}
+  .hero-orb{
+    width:min(70vw,520px); aspect-ratio:1;
+    margin:6vh auto 2vh;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, rgba(255,255,255,.5), rgba(155,93,229,.35) 40%, rgba(255,111,181,.15) 65%, transparent 75%);
+    box-shadow:0 0 120px rgba(155,93,229,.5), 0 0 220px rgba(255,111,181,.25);
+    position:relative;
+    animation: orbFloat 7s ease-in-out infinite;
+  }
+  @keyframes orbFloat{0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(-18px) scale(1.03);}}
+  .hero-orb::after{
+    content:"";
+    position:absolute; inset:8%;
+    border-radius:50%;
+    border:1px solid rgba(255,255,255,.25);
+    animation: orbSpin 16s linear infinite;
+  }
+  @keyframes orbSpin{to{transform:rotate(360deg);}}
+</style>
+</head>
+<body data-particles="stars,fireflies,sparkles">
+
+<div class="aurora"></div>
+<canvas id="particle-canvas"></canvas>
+<div id="cursor-glow"></div>
+
+<!-- ================= OPENING CINEMATIC ================= -->
+<div id="cine">
+  <div id="cine-line"></div>
+  <div id="cine-name">✨ NISTHA ✨</div>
+</div>
+<button id="skip-cine">Skip Intro ⟶</button>
+
+<!-- ================= MAIN PAGE ================= -->
+<div class="page-wrap">
+
+  <nav class="chapter-nav">
+    <span><span class="mark"></span>Chapter I — The Beginning</span>
+    <a href="index.html" class="home-link">Constellation ✦</a>
+  </nav>
+
+  <section id="hero">
+    <p class="eyebrow reveal">Happy Friendship Day</p>
+    <div class="hero-orb"></div>
+    <h1 class="display name-hero glow-gold reveal">Nistha ❤️</h1>
+    <p class="script subtitle-script mist-dim reveal">
+      Some people enter our lives and quietly change everything —
+      this whole little universe was built for one of them.
+    </p>
+  </section>
+
+  <section>
+    <p class="eyebrow reveal">Before we begin</p>
+    <h2 class="big-title glow-purple reveal">This isn't a webpage.</h2>
+    <p class="lede reveal">
+      It's eight chapters — a message, a joke, a verse, a truth, a memory,
+      a moment you can touch, and a promise. Scroll slowly. Some things
+      here only reveal themselves once.
+    </p>
+    <div class="continue-wrap reveal">
+      <a href="message.html" class="continue-btn">Begin — Chapter II</a>
+      <span class="continue-hint">The Message ✦</span>
+    </div>
+  </section>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+<script src="shared.js"></script>
+<script>
+  // ---------- opening cinematic sequence ----------
+  const lineEl = document.getElementById('cine-line');
+  const nameEl = document.getElementById('cine-name');
+  const cine = document.getElementById('cine');
+  const skipBtn = document.getElementById('skip-cine');
+
+  const lines = [
+    "Some people enter our lives...",
+    "...and quietly change everything.",
+    "One of those people...",
+    "...is you."
+  ];
+
+  function typeLine(text, speed=45){
+    return new Promise(resolve=>{
+      lineEl.textContent = '';
+      gsap.set(lineEl,{opacity:1});
+      let i=0;
+      const int = setInterval(()=>{
+        lineEl.textContent += text[i];
+        i++;
+        if(i>=text.length){ clearInterval(int); resolve(); }
+      }, speed);
+    });
+  }
+
+  async function playCinematic(){
+    if(document.body.dataset.cineSkipped) return;
+    await new Promise(r=>setTimeout(r,600));
+    for(const line of lines){
+      await typeLine(line);
+      await new Promise(r=>setTimeout(r,1400));
+      await gsap.to(lineEl,{opacity:0,duration:.6}).then();
+      await new Promise(r=>setTimeout(r,200));
+    }
+    // name reveal
+    gsap.to(nameEl,{
+      opacity:1, scale:1, rotateX:0, duration:1.6, ease:'power3.out',
+      onStart:()=>{
+        if(window.confetti){
+          confetti({particleCount:120, spread:100, startVelocity:45, colors:['#ffd166','#ff6fb5','#9b5de5','#4cc9f0'], origin:{y:0.5}});
+        }
+      }
+    });
+    await new Promise(r=>setTimeout(r,2400));
+    gsap.to(cine,{opacity:0, duration:1.2, onComplete:()=>{
+      cine.classList.add('done');
+      if(window.confetti){
+        confetti({particleCount:200, spread:160, startVelocity:55, colors:['#ffd166','#ff6fb5','#9b5de5','#4cc9f0','#f8f5ff']});
+      }
+    }});
+  }
+
+  function endCinematicNow(){
+    document.body.dataset.cineSkipped = '1';
+    gsap.killTweensOf([lineEl,nameEl,cine]);
+    cine.classList.add('done');
+  }
+  skipBtn.addEventListener('click', endCinematicNow);
+
+  playCinematic();
+</script>
+</body>
+</html>

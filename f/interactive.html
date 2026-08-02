@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter VII — Touch the Magic | For Nistha</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* ---------- giant heart ---------- */
+  .heart-stage{position:relative; width:280px; height:250px; margin:5vh auto 3vh; cursor:pointer;}
+  .big-heart{
+    position:absolute; inset:0;
+    filter:drop-shadow(0 0 40px rgba(255,111,181,.65));
+    animation:heartBeat 2.4s ease-in-out infinite;
+    transition:transform .3s;
+  }
+  .heart-stage:hover .big-heart{transform:scale(1.05);}
+  @keyframes heartBeat{0%,100%{transform:scale(1);}15%{transform:scale(1.08);}30%{transform:scale(1);}45%{transform:scale(1.1);}60%{transform:scale(1);}}
+  .heart-msg{
+    position:fixed; left:50%; top:50%; transform:translate(-50%,-50%) scale(.8);
+    z-index:70; text-align:center; opacity:0; pointer-events:none;
+    font-family:'Cinzel',serif; font-size:clamp(1.3rem,3vw,2rem);
+    color:var(--gold); text-shadow:0 0 20px rgba(255,209,102,.7);
+    transition:opacity .8s var(--ease-silk), transform .8s var(--ease-silk);
+    background:rgba(7,3,15,.55); backdrop-filter:blur(10px);
+    padding:26px 40px; border-radius:20px; border:1px solid rgba(255,255,255,.2);
+  }
+  .heart-msg.show{opacity:1; transform:translate(-50%,-50%) scale(1);}
+  .tap-hint{font-size:.7rem; letter-spacing:.2em; text-transform:uppercase; color:var(--mist-dim); text-align:center; margin-top:6px;}
+
+  /* ---------- magical tree ---------- */
+  .tree-stage{position:relative; width:min(90vw,560px); height:420px; margin:4vh auto;}
+  .trunk{
+    position:absolute; left:50%; bottom:0; width:22px; height:180px;
+    background:linear-gradient(180deg,#3a2560,#1b0f33);
+    border-radius:10px 10px 4px 4px; transform:translateX(-50%);
+    box-shadow:0 0 20px rgba(155,93,229,.25);
+  }
+  .canopy{
+    position:absolute; left:50%; bottom:150px; width:340px; height:260px; transform:translateX(-50%);
+    border-radius:50%;
+    background:radial-gradient(circle at 40% 35%, rgba(155,93,229,.5), rgba(91,42,158,.25) 55%, transparent 75%);
+    filter:blur(2px);
+  }
+  .leaf{
+    position:absolute; font-size:1.6rem; cursor:pointer;
+    filter:drop-shadow(0 0 6px rgba(255,209,102,.7));
+    animation:leafSway 3.6s ease-in-out infinite;
+    transition:transform .3s;
+  }
+  .leaf:hover{transform:scale(1.35);}
+  @keyframes leafSway{0%,100%{transform:rotate(-6deg);}50%{transform:rotate(6deg);}}
+  .wish-bubble{
+    position:absolute; max-width:200px; padding:12px 16px; font-size:.85rem;
+    font-family:'Cormorant Garamond',serif; font-style:italic; color:var(--mist);
+    background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.22);
+    border-radius:14px; backdrop-filter:blur(10px);
+    opacity:0; transform:translateY(10px) scale(.9); transition:opacity .5s, transform .5s;
+    pointer-events:none; z-index:20;
+  }
+  .wish-bubble.show{opacity:1; transform:translateY(0) scale(1);}
+
+  /* ---------- surprise button ---------- */
+  .surprise-btn{margin-top:2vh;}
+  .surprise-fx{position:fixed; inset:0; z-index:65; pointer-events:none; overflow:hidden;}
+  .fx-item{position:absolute; will-change:transform,opacity;}
+  .fx-flower{font-size:1.6rem; animation:fxBloom 2.4s ease-out forwards;}
+  @keyframes fxBloom{0%{opacity:0; transform:scale(0) rotate(0);}30%{opacity:1;}100%{opacity:0; transform:scale(1.4) rotate(180deg) translateY(-40px);}}
+  .fx-butterfly{font-size:1.7rem; animation:fxFly 4s ease-in-out forwards;}
+  @keyframes fxFly{
+    0%{opacity:0; transform:translate(0,0) rotate(0);}
+    10%{opacity:1;}
+    50%{transform:translate(var(--midx),var(--midy)) rotate(20deg);}
+    100%{opacity:0; transform:translate(var(--endx),var(--endy)) rotate(-15deg);}
+  }
+  .fx-feather{font-size:1.5rem; animation:fxFeather 3.6s ease-in-out forwards;}
+  @keyframes fxFeather{
+    0%{opacity:0; transform:translateY(-10vh) rotate(0);}
+    10%{opacity:1;}
+    100%{opacity:0; transform:translateY(110vh) translateX(var(--sway)) rotate(360deg);}
+  }
+  .fx-rainbow{
+    position:fixed; inset:0;
+    background:linear-gradient(120deg, rgba(255,209,102,.25), rgba(255,111,181,.25), rgba(155,93,229,.25), rgba(76,201,240,.25));
+    opacity:0; animation:fxRainbowSweep 2.6s ease-in-out forwards;
+    mix-blend-mode:screen;
+  }
+  @keyframes fxRainbowSweep{0%{opacity:0;}30%{opacity:1;}100%{opacity:0;}}
+  .fx-portal{
+    position:fixed; left:50%; top:50%; width:40px; height:40px; border-radius:50%;
+    transform:translate(-50%,-50%);
+    background:radial-gradient(circle, rgba(255,255,255,.9), rgba(155,93,229,.6) 40%, transparent 70%);
+    box-shadow:0 0 60px 20px rgba(155,93,229,.6);
+    animation:fxPortal 2.2s ease-out forwards;
+  }
+  @keyframes fxPortal{0%{width:0;height:0;opacity:0;}30%{opacity:1;}60%{width:520px;height:520px;}100%{width:700px;height:700px;opacity:0;}}
+</style>
+</head>
+<body data-particles="stars,fireflies,hearts">
+
+<div class="aurora"></div>
+<canvas id="particle-canvas"></canvas>
+<div id="cursor-glow"></div>
+<div class="heart-msg" id="heartMsg">Thank you for being my best friend.</div>
+<div class="surprise-fx" id="fxLayer"></div>
+
+<div class="page-wrap">
+  <nav class="chapter-nav">
+    <span><span class="mark"></span>Chapter VII — Touch the Magic</span>
+    <a href="index.html" class="home-link">Constellation ✦</a>
+  </nav>
+
+  <section>
+    <p class="eyebrow reveal">Something you can actually touch</p>
+    <h1 class="big-title glow-pink reveal">Tap the heart</h1>
+    <div class="heart-stage reveal" id="heartStage">
+      <svg viewBox="0 0 100 90" class="big-heart">
+        <defs>
+          <linearGradient id="hg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ff6fb5"/>
+            <stop offset="100%" stop-color="#9b5de5"/>
+          </linearGradient>
+        </defs>
+        <path d="M50 85 C10 55 0 30 0 15 C0 0 20 -5 35 5 C42 10 47 18 50 25 C53 18 58 10 65 5 C80 -5 100 0 100 15 C100 30 90 55 50 85 Z" fill="url(#hg)"/>
+      </svg>
+    </div>
+    <p class="tap-hint reveal">tap it as many times as you want</p>
+  </section>
+
+  <section>
+    <p class="eyebrow reveal">A tree that remembers wishes</p>
+    <h2 class="big-title glow-purple reveal" style="font-size:clamp(1.8rem,4vw,3rem);">Click a leaf</h2>
+    <div class="tree-stage reveal" id="treeStage">
+      <div class="canopy"></div>
+      <div class="trunk"></div>
+      <!-- leaves positioned via JS -->
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow reveal">One more thing</p>
+    <h2 class="big-title glow-gold reveal" style="font-size:clamp(1.8rem,4vw,3rem);">Need a surprise?</h2>
+    <p class="lede reveal">Tap the button below. It's never the same twice.</p>
+    <button class="continue-btn surprise-btn reveal" id="surpriseBtn" style="border:none;">✦ Surprise Me ✦</button>
+
+    <div class="continue-wrap reveal">
+      <a href="finale.html" class="continue-btn">Continue — Chapter VIII</a>
+      <span class="continue-hint">Forever ✦</span>
+    </div>
+  </section>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+<script src="shared.js"></script>
+<script>
+  /* ---------- giant heart ---------- */
+  const heartStage = document.getElementById('heartStage');
+  const heartMsg = document.getElementById('heartMsg');
+  heartStage.addEventListener('click', ()=>{
+    const rect = heartStage.getBoundingClientRect();
+    window.NISTHA_burst(rect.left+rect.width/2, rect.top+rect.height/2, 90, 'hearts');
+    if(window.confetti){
+      confetti({particleCount:60, spread:120, startVelocity:35, colors:['#ff6fb5','#9b5de5','#ffd166'], origin:{x:0.5,y:0.6}});
+    }
+    heartMsg.classList.add('show');
+    clearTimeout(window._hmTimeout);
+    window._hmTimeout = setTimeout(()=>heartMsg.classList.remove('show'), 2200);
+  });
+
+  /* ---------- magical tree ---------- */
+  const treeStage = document.getElementById('treeStage');
+  const wishes = [
+    "May you laugh until your stomach hurts.",
+    "May every hard day end with something good.",
+    "May you always find your way back to peace.",
+    "May the people who deserve you never leave.",
+    "May your dreams grow louder than your doubts.",
+    "May you always have someone to call at 2am.",
+    "May this year surprise you in the best way.",
+    "May you never stop believing in your own magic."
+  ];
+  const leafPositions = [
+    {left:'20%', top:'18%'}, {left:'40%', top:'6%'}, {left:'60%', top:'10%'},
+    {left:'76%', top:'24%'}, {left:'14%', top:'40%'}, {left:'50%', top:'30%'},
+    {left:'82%', top:'44%'}, {left:'30%', top:'52%'}
+  ];
+  leafPositions.forEach((pos,i)=>{
+    const leaf = document.createElement('div');
+    leaf.className = 'leaf';
+    leaf.textContent = '🍃';
+    leaf.style.left = pos.left; leaf.style.top = pos.top;
+    leaf.style.animationDelay = (i*0.3)+'s';
+    treeStage.appendChild(leaf);
+
+    const bubble = document.createElement('div');
+    bubble.className = 'wish-bubble';
+    bubble.textContent = wishes[i % wishes.length];
+    bubble.style.left = pos.left; bubble.style.top = `calc(${pos.top} + 34px)`;
+    treeStage.appendChild(bubble);
+
+    leaf.addEventListener('click', ()=>{
+      document.querySelectorAll('.wish-bubble').forEach(b=> b!==bubble && b.classList.remove('show'));
+      bubble.classList.toggle('show');
+      const r = leaf.getBoundingClientRect();
+      window.NISTHA_burst(r.left+r.width/2, r.top+r.height/2, 10, 'stars');
+    });
+  });
+
+  /* ---------- surprise button ---------- */
+  const fxLayer = document.getElementById('fxLayer');
+  function spawn(el, life){ fxLayer.appendChild(el); setTimeout(()=>el.remove(), life); }
+
+  function bloomFlowers(){
+    for(let i=0;i<18;i++){
+      const el = document.createElement('div');
+      el.className = 'fx-item fx-flower';
+      el.textContent = ['🌸','🌷','🌼','🌺'][Math.floor(Math.random()*4)];
+      el.style.left = Math.random()*100+'vw';
+      el.style.top = (60+Math.random()*35)+'vh';
+      el.style.animationDelay = (Math.random()*0.6)+'s';
+      spawn(el, 3000);
+    }
+  }
+  function flyButterflies(){
+    for(let i=0;i<10;i++){
+      const el = document.createElement('div');
+      el.className = 'fx-item fx-butterfly';
+      el.textContent = '🦋';
+      el.style.left = Math.random()*100+'vw';
+      el.style.top = Math.random()*100+'vh';
+      el.style.setProperty('--midx', (Math.random()*200-100)+'px');
+      el.style.setProperty('--midy', (Math.random()*-150)+'px');
+      el.style.setProperty('--endx', (Math.random()*300-150)+'px');
+      el.style.setProperty('--endy', (Math.random()*-260-40)+'px');
+      spawn(el, 4200);
+    }
+  }
+  function fallFeathers(){
+    for(let i=0;i<16;i++){
+      const el = document.createElement('div');
+      el.className = 'fx-item fx-feather';
+      el.textContent = '🪶';
+      el.style.left = Math.random()*100+'vw';
+      el.style.setProperty('--sway', (Math.random()*160-80)+'px');
+      el.style.animationDelay = (Math.random()*0.8)+'s';
+      spawn(el, 4200);
+    }
+  }
+  function burstStars(){
+    if(window.confetti){
+      confetti({particleCount:90, spread:130, startVelocity:50, colors:['#4cc9f0','#f8f5ff','#ffd166'], shapes:['star'], scalar:1.1});
+    }
+  }
+  function rainbowSweep(){
+    const el = document.createElement('div');
+    el.className = 'fx-item fx-rainbow';
+    spawn(el, 2700);
+  }
+  function openPortal(){
+    const el = document.createElement('div');
+    el.className = 'fx-portal';
+    spawn(el, 2300);
+    setTimeout(burstStars, 900);
+  }
+  function confettiCannon(){
+    if(window.confetti){
+      confetti({particleCount:160, spread:100, startVelocity:60, origin:{x:0.1,y:0.9}, colors:['#ff6fb5','#9b5de5','#ffd166']});
+      confetti({particleCount:160, spread:100, startVelocity:60, origin:{x:0.9,y:0.9}, colors:['#ff6fb5','#9b5de5','#ffd166']});
+    }
+  }
+  function fireworksEffect(){
+    if(!window.confetti) return;
+    let count = 0;
+    const int = setInterval(()=>{
+      confetti({particleCount:70, startVelocity:45, spread:360, origin:{x:Math.random(), y:Math.random()*0.5}, colors:['#ffd166','#ff6fb5','#9b5de5','#4cc9f0']});
+      count++;
+      if(count>=3) clearInterval(int);
+    }, 400);
+  }
+
+  const effects = [bloomFlowers, flyButterflies, fallFeathers, burstStars, rainbowSweep, openPortal, confettiCannon, fireworksEffect];
+  let lastIndex = -1;
+  document.getElementById('surpriseBtn').addEventListener('click', ()=>{
+    let idx = Math.floor(Math.random()*effects.length);
+    if(idx===lastIndex) idx = (idx+1)%effects.length;
+    lastIndex = idx;
+    effects[idx]();
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter VIII — Forever | For Nistha</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .promise-lines p{
+    font-family:'Cormorant Garamond',serif; font-style:italic;
+    font-size:clamp(1.15rem,2.6vw,1.6rem); line-height:1.9; color:var(--mist-dim);
+  }
+  .promise-lines p.strong{color:var(--mist); font-size:clamp(1.3rem,3vw,1.9rem);}
+
+  .moon-stage{position:relative; width:100%; height:60vh; display:flex; align-items:center; justify-content:center;}
+  .moon{
+    width:min(38vw,260px); aspect-ratio:1; border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #fff8e8, #ffe9b8 40%, #f2c879 70%, #d9a94f 100%);
+    box-shadow:0 0 80px 20px rgba(255,230,170,.55), 0 0 200px 60px rgba(255,209,102,.25);
+    position:relative;
+    animation:moonRise 8s ease-in-out infinite alternate;
+  }
+  @keyframes moonRise{0%{transform:translateY(6px);}100%{transform:translateY(-6px);}}
+  .moon::after{
+    content:""; position:absolute; inset:0; border-radius:50%;
+    background:
+      radial-gradient(circle at 30% 70%, rgba(0,0,0,.06) 8%, transparent 9%),
+      radial-gradient(circle at 65% 40%, rgba(0,0,0,.05) 10%, transparent 11%),
+      radial-gradient(circle at 55% 75%, rgba(0,0,0,.04) 6%, transparent 7%);
+  }
+
+  .final-title{
+    font-size:clamp(2.6rem,7vw,5.4rem);
+    background:linear-gradient(120deg,var(--gold),var(--pink) 50%,var(--purple));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter:drop-shadow(0 0 24px rgba(255,209,102,.4));
+  }
+  .forever{
+    font-family:'Cinzel',serif; letter-spacing:.3em; text-transform:uppercase;
+    font-size:1rem; color:var(--mist-dim); margin-top:3vh;
+  }
+  .signature{margin-top:5vh; font-family:'Cormorant Garamond',serif; font-style:italic; color:var(--mist-dim); font-size:1.1rem;}
+  .replay-link{
+    display:inline-block; margin-top:4vh; font-size:.72rem; letter-spacing:.2em; text-transform:uppercase;
+    color:var(--mist-dim); border-bottom:1px solid var(--glass-border); padding-bottom:4px;
+  }
+</style>
+</head>
+<body data-particles="stars,fireflies,sparkles">
+
+<div class="aurora"></div>
+<canvas id="particle-canvas"></canvas>
+<div id="cursor-glow"></div>
+
+<div class="page-wrap">
+  <nav class="chapter-nav">
+    <span><span class="mark"></span>Chapter VIII — Forever</span>
+    <a href="index.html" class="home-link">Constellation ✦</a>
+  </nav>
+
+  <section>
+    <p class="eyebrow reveal">One last promise</p>
+    <div class="promise-lines reveal" style="max-width:620px;">
+      <p>Life will keep changing.</p>
+      <p>We'll grow. We'll become busy. We'll chase dreams.</p>
+      <p class="strong">But I hope whenever we remember these days, we'll smile.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="promise-lines reveal" style="max-width:560px;">
+      <p class="strong glow-gold">I'll always be grateful that I got a friend like you.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="moon-stage reveal">
+      <div class="moon"></div>
+    </div>
+    <h1 class="final-title reveal">❤️<br>Happy Friendship Day<br>Nistha<br>❤️</h1>
+    <p class="lede reveal" style="margin-top:2.4vh;">You'll always have a special place in my heart as my dearest friend.</p>
+    <p class="forever reveal">Forever Friends ♾️</p>
+    <p class="signature reveal">— written with all my heart, for you</p>
+    <a href="index.html" class="replay-link reveal">↻ Watch it again from the beginning</a>
+  </section>
+</div>
+
+<script src="shared.js"></script>
+</body>
+</html>

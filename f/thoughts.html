@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter V — Truths | For Nistha</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .quote-stack{max-width:720px; width:100%; display:flex; flex-direction:column; gap:26px;}
+  .quote-card{
+    padding:34px 40px;
+    text-align:left;
+    position:relative;
+    overflow:hidden;
+  }
+  .quote-card::before{
+    content:"“";
+    position:absolute; top:-10px; left:14px;
+    font-family:'Cinzel',serif;
+    font-size:5rem; color:rgba(255,255,255,.06);
+  }
+  .quote-card p{
+    font-family:'Cormorant Garamond',serif; font-style:italic;
+    font-size:clamp(1.1rem,2.4vw,1.5rem); line-height:1.7; color:var(--mist);
+    position:relative; z-index:1;
+  }
+  .quote-card:nth-child(odd){align-self:flex-start; transform:translateX(-4%);}
+  .quote-card:nth-child(even){align-self:flex-end; transform:translateX(4%);}
+  .quote-card.reveal{transform:translateX(var(--tx,0)) translateY(50px);}
+  .quote-card.reveal.in{transform:translateX(var(--tx,0)) translateY(0);}
+  .quote-card:nth-child(odd){--tx:-4%;}
+  .quote-card:nth-child(even){--tx:4%;}
+  @media (max-width:720px){
+    .quote-card:nth-child(odd),.quote-card:nth-child(even){align-self:center; transform:none; --tx:0;}
+  }
+</style>
+</head>
+<body data-particles="stars,fireflies">
+
+<div class="aurora"></div>
+<canvas id="particle-canvas"></canvas>
+<div id="cursor-glow"></div>
+
+<div class="page-wrap">
+  <nav class="chapter-nav">
+    <span><span class="mark"></span>Chapter V — Truths</span>
+    <a href="index.html" class="home-link">Constellation ✦</a>
+  </nav>
+
+  <section>
+    <p class="eyebrow reveal">A few things I believe</p>
+    <h1 class="big-title glow-blue reveal">Small truths about friendship</h1>
+  </section>
+
+  <section>
+    <div class="quote-stack">
+      <div class="quote-card glass reveal"><p>A real friend is someone who stays, even when life gives them every reason to leave.</p></div>
+      <div class="quote-card glass reveal"><p>The richest people aren't those with money. They're the ones with true friends.</p></div>
+      <div class="quote-card glass reveal"><p>Friendship isn't measured in years. It's measured in unforgettable moments.</p></div>
+      <div class="quote-card glass reveal"><p>A best friend is the home your heart chooses.</p></div>
+    </div>
+    <div class="continue-wrap reveal">
+      <a href="memories.html" class="continue-btn">Continue — Chapter VI</a>
+      <span class="continue-hint">The Memory Box ✦</span>
+    </div>
+  </section>
+</div>
+
+<script src="shared.js"></script>
+</body>
+</html>

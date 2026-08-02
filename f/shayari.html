@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter IV — Verses | For Nistha</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Caveat:wght@500;600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .verse{max-width:640px; margin:0 auto;}
+  .verse p{
+    font-family:'Cormorant Garamond',serif; font-style:italic;
+    font-size:clamp(1.15rem,2.8vw,1.7rem); line-height:1.9; color:var(--mist-dim);
+  }
+
+  /* fade lines */
+  .v-fade p{opacity:0; transform:translateY(14px); transition:opacity 1s var(--ease-silk), transform 1s var(--ease-silk);}
+  .v-fade.in p{opacity:1; transform:translateY(0);}
+
+  /* rotate-in lines */
+  .v-rotate p{opacity:0; transform:perspective(600px) rotateX(60deg); transform-origin:top center; transition:opacity .9s var(--ease-silk), transform .9s var(--ease-silk);}
+  .v-rotate.in p{opacity:1; transform:perspective(600px) rotateX(0deg);}
+
+  /* handwritten */
+  .handwritten{
+    font-family:'Caveat',cursive;
+    font-size:clamp(1.8rem,4.2vw,2.6rem);
+    color:var(--gold);
+    line-height:1.6;
+    display:inline-block;
+    -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 0%);
+    mask-image:linear-gradient(90deg,#000 0%,#000 0%);
+  }
+  .handwritten.write{
+    -webkit-mask-image:linear-gradient(90deg,#000 100%,#000 100%);
+    mask-image:linear-gradient(90deg,#000 100%,#000 100%);
+    transition:-webkit-mask-image 2.6s linear, mask-image 2.6s linear;
+  }
+
+  .glow-particles p{
+    opacity:0; letter-spacing:.3em; filter:blur(6px);
+    transition:opacity 1.4s ease, letter-spacing 1.4s var(--ease-silk), filter 1.4s ease;
+  }
+  .glow-particles.in p{opacity:1; letter-spacing:normal; filter:blur(0);}
+
+  .divider{width:60px; height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent); margin:5vh auto;}
+</style>
+</head>
+<body data-particles="stars,sparkles,fireflies">
+
+<div class="aurora"></div>
+<canvas id="particle-canvas"></canvas>
+<div id="cursor-glow"></div>
+
+<div class="page-wrap">
+  <nav class="chapter-nav">
+    <span><span class="mark"></span>Chapter IV — Verses</span>
+    <a href="index.html" class="home-link">Constellation ✦</a>
+  </nav>
+
+  <section>
+    <p class="eyebrow reveal">Some things are best said in verse</p>
+    <h1 class="big-title glow-purple reveal">For Nistha, in words that rhyme</h1>
+  </section>
+
+  <section>
+    <div class="verse v-fade reveal">
+      <p>Some friendships are written by destiny,</p>
+      <p>Some are created by time,</p>
+      <p>But ours became a beautiful chapter</p>
+      <p>that my heart never wants to end.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="divider reveal"></div>
+    <div class="verse v-rotate reveal">
+      <p>A friend like you isn't found every day.</p>
+      <p>Some become memories.</p>
+      <p>Some become lessons.</p>
+      <p>But you became family.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="divider reveal"></div>
+    <div class="verse glow-particles reveal">
+      <p>The world keeps changing,</p>
+      <p>people keep changing,</p>
+      <p>time keeps changing —</p>
+      <p style="color:var(--gold);">but I hope our friendship never changes.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="verse" style="text-align:center;">
+      <p class="eyebrow reveal">Written by hand, just for you</p>
+      <span class="handwritten" id="hw">Dosti ka rishta phoolon sa mehka rahe,<br>har din tera chehra yun hi hasta rahe.</span>
+    </div>
+    <div class="continue-wrap reveal">
+      <a href="thoughts.html" class="continue-btn">Continue — Chapter V</a>
+      <span class="continue-hint">Truths ✦</span>
+    </div>
+  </section>
+</div>
+
+<script src="shared.js"></script>
+<script>
+  const hw = document.getElementById('hw');
+  const hwObserver = new IntersectionObserver((entries)=>{
+    entries.forEach(en=>{
+      if(en.isIntersecting){
+        hw.classList.add('write');
+        hwObserver.disconnect();
+      }
+    });
+  }, {threshold:.5});
+  hwObserver.observe(hw);
+</script>
+</body>
+</html>

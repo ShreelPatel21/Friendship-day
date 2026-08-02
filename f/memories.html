@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter VI — The Memory Box | For Nistha</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .memory-grid{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:26px; max-width:960px; width:100%; perspective:1400px;
+  }
+  .mem-card{
+    height:220px;
+    position:relative;
+    cursor:pointer;
+  }
+  .mem-inner{
+    position:relative; width:100%; height:100%;
+    transition:transform .8s var(--ease-silk);
+    transform-style:preserve-3d;
+  }
+  .mem-card.open .mem-inner{transform:rotateY(180deg);}
+  .mem-face{
+    position:absolute; inset:0;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    backface-visibility:hidden;
+    border-radius:22px;
+    padding:20px;
+    text-align:center;
+  }
+  .mem-front{
+    background:var(--glass); border:1px solid var(--glass-border);
+    backdrop-filter:blur(18px);
+  }
+  .mem-front .icon{font-size:2.2rem; margin-bottom:12px;}
+  .mem-front h3{font-size:1.05rem; letter-spacing:.05em;}
+  .mem-back{
+    transform:rotateY(180deg);
+    background:linear-gradient(135deg, rgba(155,93,229,.35), rgba(255,111,181,.3));
+    border:1px solid rgba(255,255,255,.3);
+    box-shadow:0 0 40px rgba(255,209,102,.3);
+  }
+  .mem-back p{font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.05rem; line-height:1.5;}
+  .mem-card:hover .mem-inner{box-shadow:0 12px 40px rgba(155,93,229,.35);}
+  .hint{font-size:.7rem; letter-spacing:.15em; text-transform:uppercase; color:var(--mist-dim); margin-top:8px;}
+</style>
+</head>
+<body data-particles="stars,sparkles">
+
+<div class="aurora"></div>
+<canvas id="particle-canvas"></canvas>
+<div id="cursor-glow"></div>
+
+<div class="page-wrap">
+  <nav class="chapter-nav">
+    <span><span class="mark"></span>Chapter VI — The Memory Box</span>
+    <a href="index.html" class="home-link">Constellation ✦</a>
+  </nav>
+
+  <section>
+    <p class="eyebrow reveal">Tap each one open</p>
+    <h1 class="big-title glow-gold reveal">A box of memories</h1>
+    <p class="lede reveal">Five little boxes. Open them in any order you like.</p>
+  </section>
+
+  <section>
+    <div class="memory-grid">
+      <div class="mem-card reveal">
+        <div class="mem-inner">
+          <div class="mem-face mem-front"><span class="icon">✨</span><h3>Our Laughs</h3><span class="hint">tap to open</span></div>
+          <div class="mem-face mem-back"><p>The kind of laughing that makes no sound come out — over absolutely nothing.</p></div>
+        </div>
+      </div>
+      <div class="mem-card reveal">
+        <div class="mem-inner">
+          <div class="mem-face mem-front"><span class="icon">✨</span><h3>Crazy Moments</h3><span class="hint">tap to open</span></div>
+          <div class="mem-face mem-back"><p>The ones we swore we'd never tell anyone — and still bring up anyway.</p></div>
+        </div>
+      </div>
+      <div class="mem-card reveal">
+        <div class="mem-inner">
+          <div class="mem-face mem-front"><span class="icon">✨</span><h3>Endless Talks</h3><span class="hint">tap to open</span></div>
+          <div class="mem-face mem-back"><p>Conversations that started at nothing and somehow lasted for hours.</p></div>
+        </div>
+      </div>
+      <div class="mem-card reveal">
+        <div class="mem-inner">
+          <div class="mem-face mem-front"><span class="icon">✨</span><h3>Random Memories</h3><span class="hint">tap to open</span></div>
+          <div class="mem-face mem-back"><p>The small, silly, unplanned moments that somehow became the ones I remember most.</p></div>
+        </div>
+      </div>
+      <div class="mem-card reveal">
+        <div class="mem-inner">
+          <div class="mem-face mem-front"><span class="icon">✨</span><h3>Future Adventures</h3><span class="hint">tap to open</span></div>
+          <div class="mem-face mem-back"><p>All the ones we haven't had yet — I'm keeping this box open for those.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="continue-wrap reveal">
+      <a href="interactive.html" class="continue-btn">Continue — Chapter VII</a>
+      <span class="continue-hint">Touch the Magic ✦</span>
+    </div>
+  </section>
+</div>
+
+<script src="shared.js"></script>
+<script>
+  document.querySelectorAll('.mem-card').forEach(card=>{
+    card.addEventListener('click', ()=>{
+      card.classList.toggle('open');
+      if(card.classList.contains('open')){
+        const rect = card.getBoundingClientRect();
+        window.NISTHA_burst(rect.left+rect.width/2, rect.top+rect.height/2, 16, 'sparkles');
+      }
+    });
+  });
+</script>
+</body>
+</html>

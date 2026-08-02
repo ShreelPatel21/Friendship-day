@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter II — The Message | For Nistha</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .msg-block{max-width:680px;}
+  .msg-line{
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-size:clamp(1.15rem,2.6vw,1.55rem);
+    line-height:2;
+    color:var(--mist-dim);
+  }
+  .msg-line.strong{color:var(--mist); font-size:clamp(1.3rem,3vw,1.8rem);}
+  .word-fly span{
+    display:inline-block;
+    opacity:0;
+    transform:translateY(24px) rotate(3deg);
+  }
+  .promise-card{
+    max-width:520px;
+    padding:44px 38px;
+    margin-top:6vh;
+  }
+</style>
+</head>
+<body data-particles="stars,fireflies,hearts">
+
+<div class="aurora"></div>
+<canvas id="particle-canvas"></canvas>
+<div id="cursor-glow"></div>
+
+<div class="page-wrap">
+  <nav class="chapter-nav">
+    <span><span class="mark"></span>Chapter II — The Message</span>
+    <a href="index.html" class="home-link">Constellation ✦</a>
+  </nav>
+
+  <section>
+    <p class="eyebrow reveal">A note, before anything else</p>
+    <h1 class="big-title glow-pink reveal word-fly" id="fly-title">Happy Friendship Day, Nistha ❤️</h1>
+  </section>
+
+  <section>
+    <div class="msg-block">
+      <p class="msg-line reveal">Thank you for being the beautiful soul you are.</p>
+      <p class="msg-line reveal">Thank you for every smile.</p>
+      <p class="msg-line reveal">Thank you for every laugh.</p>
+      <p class="msg-line reveal">Thank you for every memory.</p>
+      <p class="msg-line strong reveal" style="margin-top:2.2rem;">Life feels brighter because you're in it.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="msg-block">
+      <p class="msg-line reveal">May our friendship stay strong forever.</p>
+      <p class="msg-line reveal">Distance, time, and situations may change...</p>
+      <p class="msg-line strong reveal">but a true friend never leaves the heart.</p>
+      <p class="msg-line reveal" style="margin-top:2.2rem;">Promise me we'll always stay friends.</p>
+      <p class="msg-line strong reveal glow-gold">No matter what happens.</p>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow reveal">A wish, typed slowly</p>
+    <h2 class="display glow-purple reveal" id="typewriter" style="font-size:clamp(1.4rem,3.4vw,2.2rem); max-width:680px; min-height:9rem;"></h2>
+    <div class="continue-wrap reveal">
+      <a href="funny.html" class="continue-btn">Continue — Chapter III</a>
+      <span class="continue-hint">The Nonsense Clause ✦</span>
+    </div>
+  </section>
+</div>
+
+<script src="shared.js"></script>
+<script>
+  // word-by-word fly-in for the chapter title
+  const flyTitle = document.getElementById('fly-title');
+  const words = flyTitle.textContent.trim().split(' ');
+  flyTitle.innerHTML = words.map(w=>`<span>${w}</span>`).join(' ');
+  const spans = flyTitle.querySelectorAll('span');
+
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(en=>{
+      if(en.isIntersecting){
+        spans.forEach((s,i)=>{
+          setTimeout(()=>{
+            s.style.transition = 'opacity .8s cubic-bezier(.22,1,.36,1), transform .8s cubic-bezier(.22,1,.36,1)';
+            s.style.opacity = 1;
+            s.style.transform = 'translateY(0) rotate(0)';
+          }, i*120);
+        });
+        io.disconnect();
+      }
+    });
+  },{threshold:.5});
+  io.observe(flyTitle);
+
+  // typewriter for the closing wish
+  const wishText = "Endless happiness. Endless success. Endless smiles. Endless adventures. Endless peace. May every dream of yours come true.";
+  const twEl = document.getElementById('typewriter');
+  let started = false;
+  const twObserver = new IntersectionObserver((entries)=>{
+    entries.forEach(en=>{
+      if(en.isIntersecting && !started){
+        started = true;
+        let i=0;
+        const int = setInterval(()=>{
+          twEl.textContent += wishText[i];
+          i++;
+          if(i>=wishText.length) clearInterval(int);
+        }, 35);
+        twObserver.disconnect();
+      }
+    });
+  },{threshold:.4});
+  twObserver.observe(twEl);
+</script>
+</body>
+</html>
